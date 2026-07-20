@@ -1,0 +1,6 @@
+{
+  "name": "AuraFinance - AI Financial Analytics",
+  "description": "An enterprise-grade, AI-powered financial management and analytics platform for SMEs, CFOs, and advisors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
