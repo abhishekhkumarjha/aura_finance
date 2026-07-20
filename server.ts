@@ -31,6 +31,14 @@ app.use((req, res, next) => {
   next();
 });
 
+// Normalize req.url for Vercel / serverless rewrites where /api prefix may be stripped
+app.use((req, res, next) => {
+  if (req.url !== '/' && !req.url.startsWith('/api')) {
+    req.url = '/api' + (req.url.startsWith('/') ? '' : '/') + req.url;
+  }
+  next();
+});
+
 // Lazy initializer for Gemini client to prevent crashes if key is initially absent
 let aiClient: GoogleGenAI | null = null;
 function getGeminiClient(): GoogleGenAI {
